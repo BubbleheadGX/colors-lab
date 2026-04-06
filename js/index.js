@@ -1,5 +1,7 @@
-const urlBase = 'http://domainname/api';
-const extension = 'php';
+/* exported doLogin, readCookie, doLogout, addColor, searchColor */
+
+const urlBase = "http://domainname/api";
+const extension = "php";
 
 let userId = 0;
 let firstName = "";
@@ -21,7 +23,7 @@ function doLogin()
 //	var tmp = {login:login,password:hash};
 	let jsonPayload = JSON.stringify( tmp );
 	
-	let url = urlBase + '/Login.' + extension;
+	let url = urlBase + "/Login." + extension;
 
 	let xhr = new XMLHttpRequest();
 	xhr.open("POST", url, true);
@@ -117,7 +119,7 @@ function addColor()
 	let tmp = {color:newColor,userId,userId};
 	let jsonPayload = JSON.stringify( tmp );
 
-	let url = urlBase + '/AddColor.' + extension;
+	let url = urlBase + "/AddColor." + extension;
 	
 	let xhr = new XMLHttpRequest();
 	xhr.open("POST", url, true);
@@ -150,7 +152,7 @@ function searchColor()
 	let tmp = {search:srch,userId:userId};
 	let jsonPayload = JSON.stringify( tmp );
 
-	let url = urlBase + '/SearchColors.' + extension;
+	let url = urlBase + "/SearchColors." + extension;
 	
 	let xhr = new XMLHttpRequest();
 	xhr.open("POST", url, true);
