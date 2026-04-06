@@ -1,0 +1,34 @@
+{
+  "name": "colors-lab",
+  "version": "1.0.0",
+  "description": "The COLORS web application is a website that allows users to manage their favorite colors. Users are able to add any color they want and search for them whenever they want. This repo contains everything needed for the website to work which includes: the HTML files for both login and the application itself, CSS styling for the website, JS files for basic website functionality and password hashing, and multiple APIs for retrieving data from the database.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"**/*.css\"",
+    "lint:html": "htmlhint \"**/*.html\"",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BubbleheadGX/colors-lab.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/BubbleheadGX/colors-lab/issues"
+  },
+  "homepage": "https://github.com/BubbleheadGX/colors-lab#readme",
+  "devDependencies": {
+    "eslint": "^10.2.0",
+    "htmlhint": "^1.9.2",
+    "stylelint": "^17.6.0",
+    "stylelint-config-standard": "^40.0.0"
+  }
+}
