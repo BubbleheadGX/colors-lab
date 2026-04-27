@@ -1,13 +1,11 @@
-name: CI Lint Workflow
+name: CI
 
 on:
   push:
-    branches: ["**"]
   pull_request:
-    branches: ["**"]
 
 jobs:
-  lint:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,5 +20,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run linting
+      - name: Run lint
         run: npm run lint
+
+      - name: Start PHP server
+        run: php -S localhost:8000 -t . &
+
+      - name: Run tests
+        run: npm test
