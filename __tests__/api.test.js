@@ -1,20 +1,20 @@
-const API_URL = "http://localhost:8000/api/searchColors.php";
-
-describe("COLORS API integration test", () => {
-  test("searchColors.php returns a valid JSON response", async () => {
-    const response = await fetch(API_URL, {
+test("search returns seeded color", async () => {
+  const response = await fetch(
+    "http://localhost:8000/api/SearchColor.php",
+    {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type":"application/json"
       },
-      body: JSON.stringify({ search: "" }),
-    });
+      body: JSON.stringify({
+        search:"Blue",
+        userId:1
+      })
+    }
+  );
 
-    expect(response.ok).toBe(true);
+  const data = await response.json();
 
-    const data = await response.json();
-
-    expect(data).toBeDefined();
-    expect(typeof data).toBe("object");
-  });
+  expect(data.error).toBe("");
+  expect(data.results).toContain("Blue");
 });

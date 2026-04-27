@@ -5,7 +5,7 @@
 	$searchResults = "";
 	$searchCount = 0;
 
-	$conn = new mysqli("hostname", "username", "password", "COP4331");
+	$conn = new mysqli("127.0.0.1", "root", "root", "COP4331");	
 	if ($conn->connect_error) 
 	{
 		returnWithError( $conn->connect_error );

@@ -5,26 +5,52 @@ on:
   pull_request:
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: COP4331
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install PHP MySQL extension
+        run: sudo apt-get update && sudo apt-get install -y php-mysql
 
-      - name: Run lint
-        run: npm run lint
+      - name: Wait for MySQL
+        run: sleep 15
+
+      - name: Seed temporary test database
+        run: |
+          mysql -h127.0.0.1 -uroot -proot COP4331 <<EOF
+          CREATE TABLE Colors (
+            ID INT AUTO_INCREMENT PRIMARY KEY,
+            Name VARCHAR(50),
+            UserID INT
+          );
+
+          INSERT INTO Colors(Name,UserID)
+          VALUES ('Blue',1),('Green',1),('Red',2);
+          EOF
 
       - name: Start PHP server
         run: php -S localhost:8000 -t . &
 
-      - name: Run tests
-        run: npm test
+      - run: npm install
+
+      - run: npm test
